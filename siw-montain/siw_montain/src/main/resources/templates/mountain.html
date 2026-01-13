@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${mountain.name}">Dettaglio Vetta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        .detail-img { border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 100%; height: 400px; object-fit: cover; }
+        .stats-box { background: white; border-radius: 15px; padding: 20px; border-left: 5px solid #0d6efd; }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-dark mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/mountains"><i class="bi bi-snow2 me-2"></i>MountainTracker</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7 mb-4">
+                <img th:src="${mountain.imageUrl}" class="detail-img mb-4" alt="Foto montagna">
+                <div class="bg-white p-4 rounded-4 shadow-sm">
+                    <h2 class="fw-bold mb-3">Informazioni e Storia</h2>
+                    <p class="lead text-muted" th:text="${mountain.description}" style="white-space: pre-wrap;"></p>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="stats-box shadow-sm mb-4">
+                    <h1 class="display-6 fw-bold text-primary mb-3" th:text="${mountain.name}"></h1>
+                    <div class="mb-2"><i class="bi bi-geo-alt me-2"></i>Catena: <strong th:text="${mountain.category.name}"></strong></div>
+                    <div class="mb-2"><i class="bi bi-snow me-2"></i>Accumulo neve: <strong th:text="${mountain.snowAmount} + ' cm'"></strong></div>
+                    <div class="mb-2"><i class="bi bi-calendar-check me-2"></i>Rilevazione: <strong th:text="${mountain.lastSnowfallDate}"></strong></div>
+                    <div class="mt-3 small text-muted">Inserito da: <span class="fw-bold" th:text="${mountain.author}"></span></div>
+                </div>
+
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body">
+                        <h4 class="fw-bold mb-4">Recensioni Località</h4>
+                        
+                        <div th:each="rev : ${mountain.reviews}" class="mb-3 pb-3 border-bottom">
+                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                <div>
+                                    <span class="fw-bold text-dark" th:text="${rev.evaluator}"></span>
+                                    <span class="text-warning ms-2" th:text="${rev.rating} + ' ★'"></span>
+                                </div>
+                                
+                                <div th:if="${#authorization.expression('isAuthenticated()')}">
+                                    <a th:if="${#authentication.name == rev.evaluator or #authorization.expression('hasRole(''ADMIN'')')}" 
+                                       th:href="@{'/deleteReview/' + ${rev.id}}" 
+                                       class="text-danger" title="Elimina recensione">
+                                        <i class="bi bi-trash small"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <p class="small text-muted mb-0" th:text="${rev.comment}"></p>
+                        </div>
+
+                        <div th:if="${#authorization.expression('isAuthenticated()')}" class="mt-4 pt-3 border-top">
+                            <h6 class="fw-bold mb-3">Lascia un feedback</h6>
+                            <form th:action="@{'/review/' + ${mountain.id}}" method="post" th:object="${review}">
+                                <div class="mb-2">
+                                    <label class="small fw-bold">Voto (1-5)</label>
+                                    <input type="number" min="1" max="5" th:field="*{rating}" class="form-control form-control-sm" required>
+                                </div>
+                                <div class="mb-2">
+                                    <textarea th:field="*{comment}" class="form-control form-control-sm" placeholder="Com'è la neve?" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm w-100 rounded-pill">Invia Recensione</button>
+                            </form>
+                        </div>
+                        <div th:unless="${#authorization.expression('isAuthenticated()')}" class="mt-3 text-center">
+                            <p class="small text-muted">Devi essere loggato per recensire.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4"><a href="/mountains" class="btn btn-link text-decoration-none"><i class="bi bi-arrow-left me-2"></i>Torna alla lista</a></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

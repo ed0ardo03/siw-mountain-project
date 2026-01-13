@@ -1,0 +1,14 @@
+it\uniroma3\siw\siw_montain\controller\MountainController.class
+it\uniroma3\siw\siw_montain\model\User.class
+it\uniroma3\siw\siw_montain\repository\MountainRepository.class
+it\uniroma3\siw\siw_montain\model\Review.class
+it\uniroma3\siw\siw_montain\security\SecurityConfig.class
+it\uniroma3\siw\siw_montain\repository\ReviewRepository.class
+it\uniroma3\siw\siw_montain\repository\CategoryRepository.class
+it\uniroma3\siw\siw_montain\model\Mountain.class
+it\uniroma3\siw\siw_montain\controller\AuthController.class
+it\uniroma3\siw\siw_montain\security\UserDetailsServiceImpl.class
+it\uniroma3\siw\siw_montain\service\InitDataLoader.class
+it\uniroma3\siw\siw_montain\SiwMontainApplication.class
+it\uniroma3\siw\siw_montain\repository\UserRepository.class
+it\uniroma3\siw\siw_montain\model\Category.class
